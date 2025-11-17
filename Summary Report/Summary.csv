@@ -1,0 +1,34 @@
+Metric,Value
+Total Calls,2
+Calls Picked,2
+Calls Not Picked,0
+Pick Rate,100.00%
+Average Ready Time,32.672s
+Average Call SetUp Time,2.846s
+Average Ringing Time,1.407s
+Average Call Time,2.934s
+Average Dispose Time,5.567s
+
+Call Type Breakdown
+Remote Bridge,1
+On Demand,1
+Web,0
+
+Agent Performance
+Agent,Total Calls,Calls Picked,Pick Rate,Avg Ready Time,Avg SetUp Time,Avg Ringing Time,Avg Call Time,Avg Dispose Time
+samad1,2,2,100.00%,32.672,2.846,1.407,2.934,5.567
+
+Campaign Metrics
+Campaign ID,Total Calls,Calls Picked,Pick Rate,Avg Ready Time,Avg SetUp Time,Avg Ringing Time,Avg Call Time,Avg Dispose Time,Call Types
+1,1,1,100.00%,0.000,5.693,2.813,3.708,0.267,"onDemand:1"
+31,1,1,100.00%,65.344,0.000,0.000,2.161,10.868,"remoteBridge:1"
+
+Process Metrics
+Process ID,Process Name,Total Calls,Calls Picked,Pick Rate,Avg Ready Time,Avg SetUp Time,Avg Ringing Time,Avg Call Time,Avg Dispose Time,Call Types
+1,"slashManual",1,1,100.00%,0.000,5.693,2.813,3.708,0.267,"onDemand:1"
+141,"MyAutoProcess",1,1,100.00%,65.344,0.000,0.000,2.161,10.868,"remoteBridge:1"
+
+Leadset Metrics
+Leadset ID,Leadset Name,Total Calls,Calls Picked,Pick Rate,Avg Ready Time,Avg SetUp Time,Avg Ringing Time,Avg Call Time,Avg Dispose Time,Call Types
+1,"default",1,1,100.00%,0.000,5.693,2.813,3.708,0.267,"onDemand:1"
+81,"WORKING",1,1,100.00%,65.344,0.000,0.000,2.161,10.868,"remoteBridge:1"

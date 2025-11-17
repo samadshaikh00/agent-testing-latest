@@ -1,0 +1,6 @@
+timestamp,date,mobile,connectingTime,callTime,disposeTime,isCallPicked,agent_name,variableCampaignId,variableProcessId,variableProcessName,variableLeadsetId,variableLeadsetName
+11:20:48 PM,2025-11-14,9619264110,9.236,15.002,0.332,true,samad1,31,160,InboundProcess,32,Inboundleadset
+11:21:33 PM,2025-11-14,9619264110,9.282,15.002,0.269,true,samad1,31,160,InboundProcess,32,Inboundleadset
+11:21:53 PM,2025-11-14,9619264110,9.282,15.002,0.253,true,samad1,31,160,InboundProcess,32,Inboundleadset
+11:22:30 PM,2025-11-14,9619264110,9.147,15.003,0.257,true,samad1,31,160,InboundProcess,32,Inboundleadset
+11:23:31 PM,2025-11-14,9619264110,9.163,15.004,0.274,true,samad1,31,160,InboundProcess,32,Inboundleadset
