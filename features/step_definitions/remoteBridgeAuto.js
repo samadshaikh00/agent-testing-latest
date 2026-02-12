@@ -196,4 +196,13 @@ Then("I Handle auto calls", async function () {
     await this.page.waitForTimeout(1000);
   }
   console.log(`Auto call handling completed. Total calls processed: ${callCount}`);
+  console.log("Logging Out......")
+  await this.page.waitForTimeout(2500);
+  await this.page.click("span.menuTitle");
+  await this.page.waitForTimeout(2000);
+  await this.page.click(".fa-stack .fa-power-off");
+  await this.page.waitForTimeout(1000);
+  const url = this.page.url();
+  expect(url).to.contain("/login");
+  console.log("Logout successful for Agent : " + this.currentAgent.username + '\n');
 });

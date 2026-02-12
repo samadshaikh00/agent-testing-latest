@@ -1,8 +1,7 @@
 const {  When, Then } = require('@cucumber/cucumber');
 const { expect } = require('chai');  
 const path = require('path');                 
-
-
+const { DisposeTag } = require('../support/constants');
 
 Then('I call customers from csv - web', async function(){
     
@@ -64,12 +63,12 @@ const logCallMetrics = async (mobile, ringingTime, callTime, disposeTime, isCall
                     await inputField.waitFor({ state: 'visible', timeout: 15000 });
                     
                     await inputField.click();
-                    await inputField.fill('Test Call');
+                    await inputField.fill(DisposeTag);
                     
-                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
                     await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
                     await disposeOption.click();
-                    console.log(`Disposition Selected : "Test Call"`);
+                    console.log(`Disposition Selected : ${DisposeTag}`);
                     
                     const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
                     await doneButton.waitFor({ state: 'visible', timeout: 15000 });
@@ -83,6 +82,10 @@ const logCallMetrics = async (mobile, ringingTime, callTime, disposeTime, isCall
                     console.log("Could not handle dispose....." + error);
         }
     }
+
+    console.log(`Current State before dialing : ${state}`);
+        await this.page.waitForTimeout(2000);
+    console.log(`Current State After dialing : ${state}`);
 
     if(state != 'ready'){
         throw new Error("Agent is not ready to make the calls ...");
@@ -172,12 +175,12 @@ const logCallMetrics = async (mobile, ringingTime, callTime, disposeTime, isCall
                     await inputField.waitFor({ state: 'visible', timeout: 15000 });
                     
                     await inputField.click();
-                    await inputField.fill('Test Call');
+                    await inputField.fill(DisposeTag);
                     
-                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
                     await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
                     await disposeOption.click();
-                    console.log(`Disposition Selected : "Test Call"`);
+                    console.log(`Disposition Selected : "${DisposeTag}"`);
                     
                     const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
                     await doneButton.waitFor({ state: 'visible', timeout: 15000 });
@@ -211,12 +214,12 @@ const logCallMetrics = async (mobile, ringingTime, callTime, disposeTime, isCall
                     await inputField.waitFor({ state: 'visible', timeout: 15000 });
                     
                     await inputField.click();
-                    await inputField.fill('Test Call');
+                    await inputField.fill(DisposeTag);
                     
-                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
                     await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
                     await disposeOption.click();
-                    console.log(`Disposition Selected : "Test Call"`);
+                    console.log(`Disposition Selected : "${DisposeTag}"`);
                     
                     const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
                     await doneButton.waitFor({ state: 'visible', timeout: 15000 });
@@ -270,12 +273,12 @@ const logCallMetrics = async (mobile, ringingTime, callTime, disposeTime, isCall
                     await inputField.waitFor({ state: 'visible', timeout: 15000 });
                     
                     await inputField.click();
-                    await inputField.fill('Test Call');
+                    await inputField.fill(DisposeTag);
                     
-                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
                     await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
                     await disposeOption.click();
-                    console.log(`Disposition Selected : "Test Call"`);
+                    console.log(`Disposition Selected : "${DisposeTag}"`);
                     
                     const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
                     await doneButton.waitFor({ state: 'visible', timeout: 15000 });

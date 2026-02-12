@@ -2,7 +2,7 @@ const { setWorldConstructor } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs-extra');
-
+const { LOGIN_URL, DisposeTag } = require('./constants')
 class CustomWorld {
   constructor() {
     this.agents = [];
@@ -15,7 +15,7 @@ class CustomWorld {
     this.consoleLogs = [],
     this.page = null;
     this.callingInfo = [];
-    this.disposeTag = "TestCall",
+    this.disposeTag = DisposeTag,
     this.baseUrl = "" 
 
     
@@ -46,7 +46,7 @@ class CustomWorld {
   async initBrowser() {
     if (this.browser) return;
     this.browser = await chromium.launch({
-      headless: false,
+      headless: true,
       args: [
         '--no-sandbox',
         '--disable-dev-shm-usage',
@@ -158,7 +158,7 @@ class CustomWorld {
       cookies = await this.context.cookies();
       console.log('Current cookies after clearing:', cookies);
 
-      await this.page.goto('https://tracelog14.slashrtc.in/index.php/login');
+      await this.page.goto(LOGIN_URL);
       cookies = await this.context.cookies();
       console.log('Current cookies after navigation:', cookies);
 
@@ -199,7 +199,7 @@ class CustomWorld {
       cookies = await this.context.cookies();
       console.log('Current cookies after clearing:', cookies);
 
-      await this.page.goto('https://tracelog14.slashrtc.in/index.php/login');
+      await this.page.goto(LOGIN_URL);
       cookies = await this.context.cookies();
       console.log('Current cookies after navigation:', cookies);
       

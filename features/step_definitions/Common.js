@@ -1,12 +1,12 @@
 const { Given, When, Then, Before, After } = require("@cucumber/cucumber");
 const { expect } = require("chai");
 const WebSocket = require("ws");
-
+const { BASE_URL, LOGIN_URL, DisposeTag } = require('../support/constants');
 Given(
   "I am on the login page for agent",
   async function () {
     await this.initBrowser();
-    await this.page.goto("https://tracelog14.slashrtc.in/index.php/");
+    await this.page.goto(BASE_URL);
     await this.page.waitForSelector("#loginForm", { timeout: 40000 });
   }
 );
@@ -64,12 +64,12 @@ When('I click on the web endpoint button', { timeout: 120 * 1000 }, async functi
                     await inputField.waitFor({ state: 'visible', timeout: 15000 });
                     
                     await inputField.click();
-                    await inputField.fill('Test Call');
+                    await inputField.fill( DisposeTag);
                     
-                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+                    const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
                     await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
                     await disposeOption.click();
-                    console.log(`Disposition Selected : "Test Call"`);
+                    console.log(`Disposition Selected : "${DisposeTag}"`);
                     
                     const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
                     await doneButton.waitFor({ state: 'visible', timeout: 15000 });
@@ -130,11 +130,11 @@ Then('I should be in ready state-web', async function () {
         const inputField = this.page.locator('input.select2-search__field[placeholder="Select Disposition"]');
         await inputField.waitFor({ state: 'visible', timeout: 15000 });
         await inputField.click();
-        await inputField.fill('Test Call');
-        const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+        await inputField.fill(DisposeTag);
+        const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
         await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
         await disposeOption.click();
-        console.log(`Disposition Selected : "Test Call"`);
+        console.log(`Disposition Selected : "${DisposeTag}"`);
         const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
         await doneButton.waitFor({ state: 'visible', timeout: 15000 });
         await logCallMetrics(mobile, ringingTime, callTime, disposeTime, isCallPicked);
@@ -166,7 +166,7 @@ Then('I should be in ready state-web', async function () {
 //     console.log(`Agents loaded: ${this.agents.length}`);
 //     console.log(`Agents : ${this.agents}`);
 //     await this.initBrowser();
-//     await this.page.goto("https://tracelog14.slashrtc.in/index.php/login");
+//     await this.page.goto(LOGIN_URL);
 //     await this.page.waitForSelector("#loginForm", { timeout: 40000 });
 //     const { username, password } = this.currentAgent;
 //     console.log(`Logging in with user: ${username}\n`);
@@ -191,7 +191,7 @@ Then('I should be in ready state-web', async function () {
 
 When("I login with credentials from CSV row {int}", async function (rowIndex) {
   await this.initBrowser();
-  await this.page.goto("https://tracelog14.slashrtc.in/index.php/login");
+  await this.page.goto(LOGIN_URL);
   await this.page.waitForSelector("#loginForm", { timeout: 40000 });
   this.setCurrentAgent(rowIndex);
   const { username, password } = this.currentAgent;
@@ -216,11 +216,11 @@ When('I click on remote endpoint button', async function () {
         const inputField = this.page.locator('input.select2-search__field[placeholder="Select Disposition"]');
         await inputField.waitFor({ state: 'visible', timeout: 15000 });
         await inputField.click();
-        await inputField.fill('Test Call');
-        const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+        await inputField.fill(DisposeTag);
+        const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
         await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
         await disposeOption.click();
-        console.log(`Disposition Selected : "Test Call"`);
+        console.log(`Disposition Selected : "${DisposeTag}"`);
         const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
         await doneButton.waitFor({ state: 'visible', timeout: 15000 });
         await doneButton.click();

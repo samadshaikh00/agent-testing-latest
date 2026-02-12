@@ -9,3 +9,4 @@ Feature: Remote endpoint calling with multiple agents
     Examples:
       | row |
       | 0   |
+      | 1   |

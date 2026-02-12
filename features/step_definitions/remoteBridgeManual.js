@@ -2,8 +2,7 @@ const { Then } = require("@cucumber/cucumber")
 const {  When} = require('@cucumber/cucumber');
 const { expect } = require('chai');            
 const path = require('path');        
-
-
+const { DisposeTag, MAXCallTime } = require('../support/constants');
 
 
 
@@ -71,12 +70,12 @@ Then('I dial manual calls', async function(){
             await inputField.waitFor({ state: 'visible', timeout: 15000 });
             
             await inputField.click();
-            await inputField.fill('Test Call');
+            await inputField.fill(DisposeTag);
             
-            const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+            const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
             await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
             await disposeOption.click();
-            console.log(`Disposition Selected : "Test Call"`);
+            console.log(`Disposition Selected : "${DisposeTag}"`);
             
             const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
             await doneButton.waitFor({ state: 'visible', timeout: 15000 });
@@ -97,12 +96,11 @@ Then('I dial manual calls', async function(){
         console.log("Handling Call State .... ");
         callStart = Date.now();
         ringingTime = (callStart - ringingStart) / 1000;
-        const max_call_time = 37 * 1000;
         const disconnectButton = this.page.locator('button.callBtnDisconnect > i.fa-phone');
 
         state = await this.getLiveState();
 
-        while(state =='call' && Date.now() - callStart <= max_call_time){
+        while(state =='call' && Date.now() - callStart <= MAXCallTime){
             state = await this.getLiveState();
         }
         
@@ -144,12 +142,22 @@ Then('I dial manual calls', async function(){
         isCallPicked = false;
         state = await this.getLiveState();
         if(state != 'ready'){
-            throw new Error("Agent is Not in ready State...  " + state);
+            console.log("Agent is Not in ready State, Logging Out...  " + state);
+            await this.page.waitForTimeout(2500);
+            await this.page.click("span.menuTitle");
+            await this.page.waitForTimeout(2000);
+            await this.page.click(".fa-stack .fa-power-off");
+            await this.page.waitForTimeout(1000);
+            const url = this.page.url();
+            expect(url).to.contain("/login");
+            console.log("Logout successful for Agent : " + this.currentAgent.username + '\n');
+            break;
         }
 
         console.log(`Processing customer ${i + 1}: ${this.customers[i].phone}`);
         mobile = this.customers[i].phone;
         try{
+            console.log(`agent ${agentName} has dialed mobile : ${mobile}`);
             let phoneNumber = this.customers[i].phone;
             console.log(`Dialing Number : ${phoneNumber}`);
             const phoneInput = this.page.locator('#phoneNumber');

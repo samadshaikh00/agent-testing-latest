@@ -30,24 +30,29 @@ BeforeAll(async function () {
     console.warn(`Agents CSV file not found at: ${agentsCsvPath}\n`);
   }
 
-const customersCsvPath = path.join(__dirname, '..', '..', 'data', 'internsAsCustomers.csv');
+
+const customersCsvPath = path.join(__dirname, '..', '..', 'data', 'customers.csv');
   if (fs.existsSync(customersCsvPath)) {
-    globalCustomers = await new Promise((resolve, reject) => {
+    const allCustomers = await new Promise((resolve, reject) => {
       const results = [];
       fs.createReadStream(customersCsvPath)
         .pipe(csv())
         .on('data', (data) => results.push(data))
-        .on('end', () => {
-          console.log(`Loaded ${results.length} customers from CSV`);
-          resolve(results);
-        })
+        .on('end', () => resolve(results))
         .on('error', reject);
     });
     
-  } else {
-    console.warn(`Customers CSV file not found at: ${customersCsvPath}`);
+    const workerId = parseInt(process.env.CUCUMBER_WORKER_ID || '0');
+    const totalWorkers = parseInt(process.env.CUCUMBER_TOTAL_WORKERS || '1');
+    const customersPerWorker = Math.ceil(allCustomers.length / totalWorkers);
+    const startIdx = workerId * customersPerWorker;
+    const endIdx = Math.min(startIdx + customersPerWorker, allCustomers.length);
+    
+    globalCustomers = allCustomers.slice(startIdx, endIdx);
+    
+    console.log(`Worker ${workerId}/${totalWorkers} loaded ${globalCustomers.length} customers (indices ${startIdx}-${endIdx-1})`);
   }
-
+  
 
 });
 
@@ -64,7 +69,7 @@ Before(async function (scenario) {
     fs.mkdirSync(videosDir, { recursive : true });
   }
   this.browser = await playwright.chromium.launch({ 
-    headless: false,
+    headless: true,
   });
   this.context =  await this.browser.newContext({
     recordVideo: {

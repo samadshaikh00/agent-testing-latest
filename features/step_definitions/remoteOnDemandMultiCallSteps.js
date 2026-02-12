@@ -1,7 +1,7 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('chai');
 const path = require('path');
-
+const { DisposeTag } = require('../support/constants');
 
 
 
@@ -39,7 +39,7 @@ const path = require('path');
 //             CUST_NUMBER: 'a#dialScreenCustNumber',
 //         },
 //         EXPECTED_STATES: ['Ringing', 'Call'],
-//         DISPOSE_TAG: 'Test Call'
+//         DISPOSE_TAG: DisposeTag
 //     };
 
     
@@ -418,7 +418,7 @@ const path = require('path');
 //             CUST_NUMBER: 'a#dialScreenCustNumber',
 //         },
 //         EXPECTED_STATES: ['Ringing', 'Call', 'Dispose'],
-//         DISPOSE_TAG: 'Test Call'
+//         DISPOSE_TAG: DisposeTag
 //     };
 
 //     const helpers = {
@@ -891,12 +891,12 @@ When('I dial numbers from csv remote on demand', async function(){
                                 await inputField.waitFor({ state: 'visible', timeout: 15000 });
                                 
                                 await inputField.click();
-                                await inputField.fill('Test Call');
+                                await inputField.fill(DisposeTag);
                                 
-                                const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("Test Call")`);
+                                const disposeOption = this.page.locator(`${'li.select2-results__option'}:has-text("${DisposeTag}")`);
                                 await disposeOption.waitFor({ state: 'visible', timeout: 10000 });
                                 await disposeOption.click();
-                                console.log(`Disposition Selected : "Test Call"`);
+                                console.log(`Disposition Selected : "${DisposeTag}"`);
                                 
                                 const doneButton = this.page.locator('button.callDisposebtn', { hasText: 'DONE' });
                                 await doneButton.waitFor({ state: 'visible', timeout: 15000 });

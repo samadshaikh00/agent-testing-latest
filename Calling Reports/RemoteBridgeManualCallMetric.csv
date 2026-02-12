@@ -1,19 +1,1 @@
 timestamp,date,mobile,ringingTime,callTime,disposeTime,isCallPicked,agent_name,variableCampaignId,variableProcessId,variableProcessName,variableLeadsetId,variableLeadsetName
-11:25:27 PM,2025-11-17, 9619264110,1.019,14.862,0.276,true,samad1,31,147,Manual,1,default
-11:26:31 PM,2025-11-17, 9619264110,5.195,37.004,0.3,true,samad1,31,147,Manual,1,default
-11:27:33 PM,2025-11-17, 9619264110,43.571,0.000,0.228,false,samad1,31,147,Manual,1,default
-11:28:34 PM,2025-11-17, 9619264110,43.67,0.000,0.249,false,samad1,31,147,Manual,1,default
-11:28:52 PM,2025-11-17, 9619264110,42.224,0.000,0.265,false,samad1,31,147,Manual,1,default
-11:29:53 PM,2025-11-17, 9619264110,43.696,0.000,0.23,false,samad1,31,147,Manual,1,default
-11:30:55 PM,2025-11-17, 9619264110,43.528,0.000,0.314,false,samad1,31,147,Manual,1,default
-11:31:46 PM,2025-11-17, 9619264110,21.407,0.000,0.272,false,samad1,31,147,Manual,1,default
-11:37:26 PM,2025-11-17, 9619264110,43.462,7.653,0.298,true,samad1,31,147,Manual,1,default
-11:44:24 PM,2025-11-17, 9619264110,0.000,4.403,0.317,true,samad1,31,147,Manual,1,default
-11:44:57 PM,2025-11-17, 9619264110,15.456,6.857,0.272,true,samad1,31,147,Manual,1,default
-11:45:31 PM,2025-11-17, 9619264110,15.545,11.609,0.231,true,samad1,31,147,Manual,1,default
-11:45:48 PM,2025-11-17, 9619264110,0.000,0.000,0.254,false,samad1,31,147,Manual,1,default
-11:46:30 PM,2025-11-17, 9619264110,23.758,0.000,0.305,false,samad1,31,147,Manual,1,default
-11:46:58 PM,2025-11-17, 9619264110,9.344,3.565,0.248,true,samad1,31,147,Manual,1,default
-11:47:36 PM,2025-11-17, 9619264110,20.310,0.000,0.328,false,samad1,31,147,Manual,1,default
-11:48:33 PM,2025-11-17, 9619264110,38.941,0.000,0.271,false,samad1,31,147,Manual,1,default
-11:49:11 PM,2025-11-17, 9619264110,0.000,18.252,0.245,true,samad1,31,147,Manual,1,default
